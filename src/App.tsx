@@ -877,17 +877,17 @@ export default function App() {
         {/* Central Card Design Area Stage */}
         <div 
           ref={previewContainerRef}
-          className="flex-1 overflow-auto p-4 md:p-8 flex items-center justify-center bg-zinc-950 relative bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:20px_20px]"
+          className="flex-1 overflow-auto p-6 md:p-12 flex items-start justify-center bg-zinc-950 relative bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:20px_20px]"
           onClick={() => setActiveMetricId(null)} // Click outside closes active selection
         >
           {/* Zoom Wrapper Scale wrapper */}
           <div 
             style={{ 
               transform: `scale(${zoomLevel / 100})`, 
-              transformOrigin: 'center center',
+              transformOrigin: 'top center',
               transition: 'transform 0.15s ease-out',
             }}
-            className="w-full flex justify-center max-w-[900px] h-auto z-10"
+            className="w-full flex justify-center max-w-[900px] h-auto z-10 my-auto py-6"
           >
             <ScorecardPreview
               config={config}
