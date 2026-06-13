@@ -169,31 +169,34 @@ export function SidebarEditor({
     <div className="w-full lg:w-[420px] bg-zinc-950/95 border-r lg:border-r-0 lg:border-l border-zinc-800 flex flex-col h-full overflow-hidden text-zinc-100">
       
       {/* Sidebar Navigation Tabs */}
-      <div className="flex border-b border-zinc-800 bg-zinc-950/90 overflow-x-auto scrollbar-none shrink-0">
+      <div className="grid grid-cols-4 border-b border-zinc-805 bg-zinc-950 shrink-0 divide-x divide-y divide-zinc-900 border-t border-zinc-900 select-none">
         {[
           { id: 'templates', label: 'Mẫu Sẵn', icon: 'Sparkles' },
           { id: 'general', label: 'Nội Dung', icon: 'FileText' },
           { id: 'layout', label: 'Bố Cục', icon: 'Grid' },
+          { id: 'flip', label: 'Thẻ Lật', icon: 'RotateCw' },
           { id: 'social', label: 'Mạng Xã Hội', icon: 'Send' },
           { id: 'sports', label: 'Thể Thao', icon: 'Trophy' },
-          { id: 'flip', label: 'Thẻ Lật', icon: 'RotateCw' },
           { id: 'metrics', label: 'Chỉ Số', icon: 'TrendingUp' },
           { id: 'styling', label: 'Thiết Kế', icon: 'Palette' },
-        ].map((tab) => (
-          <button
-            key={tab.id}
-            id={`tab-btn-${tab.id}`}
-            onClick={() => setActiveTab(tab.id as any)}
-            className={`flex-1 py-3 px-2 text-center text-xs font-semibold border-b-2 transition-all flex flex-col items-center gap-1.5 whitespace-nowrap min-w-[72px] cursor-pointer ${
-              activeTab === tab.id
-                ? 'border-emerald-500 text-emerald-400 bg-emerald-500/5 font-bold'
-                : 'border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
-            }`}
-          >
-            <DynamicIcon name={tab.icon} size={15} />
-            {tab.label}
-          </button>
-        ))}
+        ].map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              id={`tab-btn-${tab.id}`}
+              onClick={() => setActiveTab(tab.id as any)}
+              className={`py-2 px-1 text-center transition-all flex flex-col items-center justify-center gap-1 cursor-pointer select-none ${
+                isActive
+                  ? 'bg-emerald-500/10 text-emerald-400 font-bold border-b-2 border-emerald-500'
+                  : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 border-b-2 border-transparent'
+              }`}
+            >
+              <DynamicIcon name={tab.icon} size={14} />
+              <span className="text-[10px] font-bold leading-tight">{tab.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Primary Editor Form (Scrollable) */}
