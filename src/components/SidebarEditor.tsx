@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, ChangeEvent } from 'react';
+import { useState, useEffect, ChangeEvent } from 'react';
 import { ScorecardConfig, ScorecardMetric, FontFamily, BackgroundStyle, RoundedStyle, ShadowStyle, CardLayout } from '../types';
 import { THEME_PRESETS, CARD_TEMPLATES, POPULAR_ICONS } from '../data/templates';
 import { DynamicIcon } from './DynamicIcon';
@@ -31,6 +31,13 @@ export function SidebarEditor({
 }: SidebarEditorProps) {
   const [activeTab, setActiveTab ] = useState<'templates' | 'general' | 'layout' | 'styling' | 'metrics' | 'sports' | 'social' | 'flip'>('templates');
   const [iconSearchQuery, setIconSearchQuery] = useState('');
+
+  // Auto switch to metrics tab when a scorecard metric is selected (e.g. from the visual canvas preview or lists)
+  useEffect(() => {
+    if (activeMetricId) {
+      setActiveTab('metrics');
+    }
+  }, [activeMetricId]);
 
   const handleUpdateSocialConfig = (updatedFields: Partial<NonNullable<typeof config.socialConfig>>) => {
     const currentSocialConfig = config.socialConfig || {
@@ -460,7 +467,10 @@ export function SidebarEditor({
                   return (
                     <div
                       key={metric.id}
-                      onClick={() => onSelectMetric(metric.id)}
+                      onClick={() => {
+                        onSelectMetric(metric.id);
+                        setActiveTab('metrics');
+                      }}
                       className={`flex items-center justify-between p-2.5 rounded-lg border cursor-pointer transition-all ${
                         isActive
                           ? 'bg-indigo-600/10 border-indigo-500 text-indigo-300'
@@ -483,7 +493,10 @@ export function SidebarEditor({
                         </span>
                         
                         <button
-                          onClick={() => onSelectMetric(metric.id)}
+                          onClick={() => {
+                            onSelectMetric(metric.id);
+                            setActiveTab('metrics');
+                          }}
                           className="p-1 hover:bg-slate-700 rounded text-slate-400 hover:text-white"
                           title="Sửa chi tiết"
                         >
