@@ -1,0 +1,6 @@
+{
+  "name": "Scorecard Designer",
+  "description": "Ứng dụng thiết kế, tùy chỉnh bố cục và xuất ảnh scorecard chuyên nghiệp cho KPIs doanh nghiệp, báo cáo và cá nhân.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
